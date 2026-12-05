@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Incident extends Model
 {
-    protected $fillable = ['title', 'severity', 'environment', 'notes'];
+    protected $fillable = ['title', 'severity', 'environment', 'notes'
 }
