@@ -19,6 +19,7 @@ class IncidentController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:120',
             'severity' => 'required|in:low,medium,high',
+            'environment' => 'required|string|max:30',
             'notes' => 'nullable|string|max:1000',
         ]);
 
