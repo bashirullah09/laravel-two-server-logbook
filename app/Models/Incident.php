@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use Illuminate\Databaseloquent\Model;
+use Illuminate\Database\Eloquent\Model;
 
 class Incident extends Model
 {
