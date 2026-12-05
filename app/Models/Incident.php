@@ -2,9 +2,7 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Databaseloquent\Model;
 
-class Incident extends Model
-{
-    protected $fillable = ['title', 'severity', 'environment', 'notes'
-}
+class Incident extends Model {
+    protected $fillable = ['title', 'severity', 'environment', 'notes']
