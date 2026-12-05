@@ -5,7 +5,7 @@
     <title>Incident Logbook</title>
 </head>
 <body>
-    <h1>Incident & Deployment Logbook</h1>
+    <h1>Incident & Deployment Logbook</h1><p>Deployed automatically via GitHub Actions.</p>
 
     @if (session('status'))
         <p>{{ session('status') }}</p>
