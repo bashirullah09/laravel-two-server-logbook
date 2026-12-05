@@ -1,0 +1,52 @@
+name: Deploy Laravel App
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-app-vm-main
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy to app-vm
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.APP_VM_HOST }}
+          username: ${{ secrets.APP_VM_USER }}
+          key: ${{ secrets.APP_VM_SSH_KEY }}
+          script: |
+            set -euo pipefail
+            cd /home/ubuntu/incident-logbook
+
+            git fetch origin main
+            git reset --hard origin/main
+
+            composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+            php artisan migrate --force
+            php artisan config:clear
+            php artisan route:clear
+            php artisan view:clear
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
+
+            sudo chown -R ubuntu:www-data /home/ubuntu/incident-logbook
+            chmod -R 775 /home/ubuntu/incident-logbook/storage /home/ubuntu/incident-logbook/bootstrap/cache
+            chmod 640 /home/ubuntu/incident-logbook/.env
+            chmod 755 /home/ubuntu /home/ubuntu/incident-logbook /home/ubuntu/incident-logbook/public
+
+            sudo systemctl reload php8.5-fpm nginx
+
+            BODY=$(curl -fsS --max-time 15 http://bashirkhan.duckdns.org/health)
+            echo "Health response: $BODY"
+            test "$BODY" = "OK"
